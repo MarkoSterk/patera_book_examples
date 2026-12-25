@@ -1,0 +1,31 @@
+[project]
+name = "small-pages"
+version = "0.1.0"
+description = "Small Pages, the blog application built in the Patera tutorial book"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "patera[prod]>=0.129",
+    "patera-admin>=0.19",
+    "patera-auth>=0.19",
+    "patera-caching>=0.19",
+    "patera-database>=0.19",
+    "patera-email>=0.19",
+    "patera-migrate>=0.19",
+    "patera-taskmanager>=0.19",
+    "aiosqlite",
+    "asgi-lifespan",
+    "email-validator",
+]
+
+[dependency-groups]
+dev = ["patera[dev,testing]>=0.129"]
+
+# Keeps this project independent when it sits inside another uv workspace.
+[tool.uv.workspace]
+members = []
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"

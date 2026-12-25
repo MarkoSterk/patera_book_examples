@@ -1,0 +1,3 @@
+ALTER TABLE notes ADD COLUMN created_at DATETIME;
+UPDATE notes SET created_at = CURRENT_TIMESTAMP
+WHERE created_at IS NULL;

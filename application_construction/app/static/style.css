@@ -1,0 +1,19 @@
+body {
+  margin: 0;
+  background: #f4fafb;
+  color: #17324d;
+  font-family: system-ui, sans-serif;
+}
+
+main {
+  max-width: 42rem;
+  margin: 4rem auto;
+  padding: 2rem;
+  background: white;
+  border-top: 0.3rem solid #00aaa5;
+  border-radius: 0.5rem;
+}
+
+a {
+  color: #006e78;
+}

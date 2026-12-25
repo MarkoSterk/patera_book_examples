@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block title %}{{ post.title }} - Small Pages{% endblock %}
+{% block content %}
+<article><h1>{{ post.title }}</h1><div class="post-body">{{ post.body }}</div>
+<p class="muted">{{ post.tags }}</p></article>
+{% endblock %}

@@ -1,0 +1,4 @@
+*.db
+*.db-*
+.pyway.conf
+app/logs/

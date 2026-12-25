@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Account - Small Pages{% endblock %}
+{% block content %}
+<h1>Your account</h1>
+<p id="identity">Checking your account...</p>
+<div class="columns">
+<form data-endpoint="{{ url_for('Accounts.register') }}">
+  <h2>Join</h2>
+  <label>Name <input name="username" required minlength="2"></label>
+  <label>Email <input name="email" type="email" required></label>
+  <label>Password <input name="password" type="password" required minlength="12"></label>
+  <button>Create account</button><p class="result" role="status"></p>
+</form>
+<form data-endpoint="{{ url_for('Accounts.login') }}">
+  <h2>Sign in</h2>
+  <label>Email <input name="email" type="email" required></label>
+  <label>Password <input name="password" type="password" required></label>
+  <button>Sign in</button><p class="result" role="status"></p>
+</form>
+</div>
+<button id="logout" type="button">Sign out</button>
+<section id="roles" hidden>
+<h2>Grant a role</h2>
+<form data-endpoint="{{ url_for('Accounts.role', user_id=0) }}" data-method="PATCH">
+  <label>Account ID <input name="id" type="number" min="1" required></label>
+  <label>Role <select name="role"><option>reader</option><option>author</option>
+    <option>editor</option><option>admin</option></select></label>
+  <button>Save role</button><p class="result" role="status"></p>
+</form></section>
+{% endblock %}

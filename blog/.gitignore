@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.test-data/
+.env
+.env.local
+runtime.env
+secrets/
+*.db
+*.db-shm
+*.db-wal
+.pyway.conf
+logs/

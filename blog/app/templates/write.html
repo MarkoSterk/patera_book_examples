@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Write - Small Pages{% endblock %}
+{% block content %}
+<h1>Your writing desk</h1><p>Hello, {{ user.username }}.</p>
+<form data-endpoint="{{ url_for('PostsAPI.create') }}">
+  <h2>New post</h2>
+  <label>Title <input name="title" required maxlength="200"></label>
+  <label>Slug <input name="slug" required placeholder="a-small-beginning"></label>
+  <label>Tags <input name="tags" placeholder="python, tutorials"></label>
+  <label>Body <textarea name="body" required rows="8"></textarea></label>
+  <label>Publication date and time (optional, your local time)
+    <input name="publish_at" type="datetime-local"></label>
+  <p>Leave blank to publish immediately. Choose a future time to schedule publication.</p>
+  <button>Create post</button><p class="result" role="status"></p>
+</form>
+<form data-endpoint="{{ url_for('PostsAPI.update', post_id=0) }}" data-method="PUT">
+  <h2>Edit a post</h2><p>Use an ID from the list below.</p>
+  <label>Post ID <input name="id" type="number" min="1" required></label>
+  <label>Title <input name="title" required></label>
+  <label>Slug <input name="slug" required></label>
+  <label>Tags <input name="tags"></label>
+  <label>Body <textarea name="body" required rows="5"></textarea></label>
+  <button>Save changes</button><p class="result" role="status"></p>
+</form>
+<form data-endpoint="{{ url_for('PostsAPI.remove', post_id=0) }}" data-method="DELETE" data-confirm="Permanently delete this post?">
+  <h2>Delete a post</h2>
+  <label>Post ID <input name="id" type="number" min="1" required></label>
+  <button>Delete post</button><p class="result" role="status"></p>
+</form>
+{% if user.role in ("editor", "admin") %}
+<form data-endpoint="{{ url_for('PostsAPI.publish', post_id=0) }}">
+  <h2>Publish as an editor</h2>
+  <label>Post ID <input name="id" type="number" min="1" required></label>
+  <label>UTC publication time (optional)
+    <input name="publish_at" placeholder="2030-01-01T09:00:00Z"></label>
+  <button>Publish or schedule</button><p class="result" role="status"></p>
+</form>
+{% endif %}
+<h2>Your posts</h2><pre id="my-posts" data-url="{{ url_for('PostsAPI.mine') }}"></pre>
+{% endblock %}

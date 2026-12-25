@@ -1,0 +1,9 @@
+services:
+  app:
+    environment:
+      PATERA_COOKIE_SECURE: "true"
+  proxy:
+    ports: !override ["80:8080", "443:8443"]
+    volumes:
+      - ./deploy/site.https.conf:/etc/nginx/conf.d/site.conf:ro
+      - ./secrets/tls:/etc/nginx/tls:ro

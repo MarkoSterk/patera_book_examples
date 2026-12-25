@@ -1,0 +1,24 @@
+[project]
+name = "patera-notebook"
+version = "0.1.0"
+description = "Database and migrations example from the Patera book"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "patera>=0.129",
+    "patera-database>=0.19",
+    "patera-migrate>=0.19",
+    "aiosqlite",
+]
+
+[dependency-groups]
+dev = ["patera[dev,testing]>=0.129"]
+
+# Keeps this project independent when it sits inside another uv workspace.
+[tool.uv.workspace]
+members = []
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"

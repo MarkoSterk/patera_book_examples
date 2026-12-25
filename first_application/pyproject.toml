@@ -1,0 +1,16 @@
+[project]
+name = "patera-first-app"
+version = "0.1.0"
+description = "First application from the Patera book"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "patera>=0.129",
+]
+
+[dependency-groups]
+dev = ["patera[dev,testing]>=0.129"]
+
+# Keeps this project independent when it sits inside another uv workspace.
+[tool.uv.workspace]
+members = []

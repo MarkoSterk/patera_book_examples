@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Small Pages{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('Static.get', filename='blog.css') }}">
+  <script src="{{ url_for('Static.get', filename='blog.js') }}" defer></script>
+</head>
+<body data-me-url="{{ url_for('Accounts.me') }}"
+      data-logout-url="{{ url_for('Accounts.logout') }}">
+  <header><a href="{{ url_for('Pages.index') }}">Small Pages</a>
+    <nav><a href="{{ url_for('Pages.account') }}">Account</a>
+      <a href="{{ url_for('Pages.write') }}">Write</a></nav>
+  </header>
+  <main>{% block content %}{% endblock %}</main>
+  <footer>A small blog built with Patera.</footer>
+</body>
+</html>
+

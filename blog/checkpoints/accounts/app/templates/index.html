@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>A place for small ideas</h1>
+{% for post in posts %}
+<article>
+  <h2><a href="{{ url_for('Pages.post', slug=post.slug) }}">{{ post.title }}</a></h2>
+  <p>{{ post.body[:160] }}</p>
+  <p class="muted">{{ post.tags }}</p>
+</article>
+{% else %}<p>No published posts yet. The first idea is still on its way.</p>{% endfor %}
+{% endblock %}

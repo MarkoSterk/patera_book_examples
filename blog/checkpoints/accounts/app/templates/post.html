@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}{{ post.title }} - Small Pages{% endblock %}
+{% block content %}
+<article><h1>{{ post.title }}</h1><div class="post-body">{{ post.body }}</div>
+<p class="muted">{{ post.tags }}</p></article>
+<section id="comments" data-url="{{ url_for('CommentsAPI.index', post_id=post.id) }}">
+  <h2>Comments</h2>
+  <p id="comment-status" role="status"></p>
+  <div id="comment-list"></div>
+  <p id="comment-login">Sign in on the <a href="{{ url_for('Pages.account') }}">account page</a> to comment.</p>
+  <form id="comment-form" data-endpoint="{{ url_for('CommentsAPI.create', post_id=post.id) }}" hidden>
+    <label>Your comment <textarea name="body" required maxlength="2000" rows="4"></textarea></label>
+    <button>Add comment</button><p class="result" role="status"></p>
+  </form>
+</section>
+{% endblock %}

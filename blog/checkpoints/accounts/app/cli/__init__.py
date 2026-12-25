@@ -1,0 +1,1 @@
+"""Small Pages application commands."""
