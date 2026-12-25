@@ -1,0 +1,11 @@
+[project]
+name = "mobile-hello"
+version = "0.1.0"
+requires-python = ">=3.13"
+dependencies = [
+    "patera[prod]",
+    "patera-auth",
+    "patera-database",
+    "patera-mobile",
+    "aiosqlite>=0.22",
+]

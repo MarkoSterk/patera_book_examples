@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{{ app_name }}</title>
+    <link rel="stylesheet" href="/static/hello.css" />
+  </head>
+  <body>
+    <h2>{{ app_name }}</h2>
+    <button id="note">Add note</button>
+    <button id="sign">Sign in</button>
+    <button id="out">Sign out</button><br />
+    <button id="again">Fetch again</button>
+    <button id="alert">Alert</button>
+    <button id="confirm">Confirm</button>
+    <button id="prompt">Prompt</button><br />
+    <a href="/second?from=index">Second page</a>
+    <a href="https://example.com/">Outside</a>
+    <a href="https://example.com/" target="_blank">New window</a><br />
+    <a href="mailto:a@example.com">Mail</a>
+    <a href="/second?blank" target="_blank">Own new window</a>
+    <a href="myapp://x">Other app</a><br />
+    <input id="file" type="file" multiple />
+    <pre id="state">Loading</pre>
+    <pre id="auth">Loading</pre>
+    <iframe src="https://example.com/" title="Another site" height="90" width="95%"></iframe>
+    <div style="height: 25vh"></div>
+    <input id="last" placeholder="At the bottom" />
+    <script>
+      const $ = (id) => document.getElementById(id);
+      const send = (url, data) => fetch(url, {
+        method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data),
+      });
+      const report = (text) => send("/api/report/", { text });
+      function socket() {
+        return new Promise((done) => {
+          const ws = new WebSocket(`ws://${location.host}/ws/echo`);
+          ws.onopen = () => ws.send("over the socket");
+          ws.onmessage = (event) => { done(event.data); ws.close(); };
+          ws.onerror = () => done("refused");
+        });
+      }
+      async function me(headers = {}) {
+        const response = await fetch("/api/auth/me", { headers });
+        return `${response.status} ${response.ok ? (await response.json()).user : ""}`;
+      }
+      async function state(why) {
+        let text;
+        try {
+          const hello = await (await fetch("/api/hello/")).json();
+          const notes = await (await fetch("/api/notes/")).json();
+          text = JSON.stringify({
+            why, platform: hello.platform, python: hello.python, notes,
+            signed_in: await me(), socket: await socket(), origin: location.origin,
+            opened: (localStorage.opened = Number(localStorage.opened || 0) + (why === "load")),
+          });
+        } catch (error) { text = `Failed (${why}): ${error}`; }
+        $("state").textContent = text;
+        report(text).catch(() => {});
+      }
+      async function auth() {
+        const { token, ...checks } = await (await fetch("/api/auth/check")).json();
+        checks.me_changed_token = await me({ Authorization: `Bearer ${token}x` });
+        checks.me_with_token = await me({ Authorization: `Bearer ${token}` });
+        $("auth").textContent = JSON.stringify(checks);
+        report(`auth ${JSON.stringify(checks)}`);
+      }
+      $("again").onclick = () => state("again");
+      $("note").onclick = async () => { await send("/api/notes/", { title: `note ${Date.now() % 100000}` }); state("note"); };
+      $("sign").onclick = async () => {
+        const wrong = await send("/api/auth/sign-in", { name: "ana", password: "hello-phone" });
+        report(`sign-in ${wrong.status}`); state("signed in");
+      };
+      $("out").onclick = async () => { await fetch("/api/auth/sign-out", { method: "POST" }); state("signed out"); };
+      $("alert").onclick = () => { alert("An alert"); report("alert closed"); };
+      $("confirm").onclick = () => report(`confirm ${confirm("Really?")}`);
+      $("prompt").onclick = () => report(`prompt ${JSON.stringify(prompt("Your name?", "Ana"))}`);
+      $("file").onchange = async (event) => {
+        const texts = await Promise.all([...event.target.files].map(async (file) =>
+          `${file.name} ${file.size} ${(await file.text()).slice(0, 40)}`));
+        report(`files ${JSON.stringify(texts)}`);
+      };
+      state("load").then(auth);
+    </script>
+  </body>
+</html>

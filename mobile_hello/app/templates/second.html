@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{{ app_name }}</title>
+    <link rel="stylesheet" href="/static/hello.css" />
+  </head>
+  <body>
+    <h2>The second page</h2>
+    <pre id="where"></pre>
+    <button id="deep">Change the address</button>
+    <a href="/">Index</a>
+    <script>
+      const where = document.getElementById("where");
+      function show(why) {
+        where.textContent = `${why} ${location.pathname}${location.search}${location.hash}`;
+        fetch("/api/report/", {
+          method: "POST", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ text: `second page: ${where.textContent}` }),
+        });
+      }
+      document.getElementById("deep").onclick = () => { history.pushState({}, "", "?item=7#part"); show("changed"); };
+      onpopstate = () => show("back");
+      show("load");
+    </script>
+  </body>
+</html>
