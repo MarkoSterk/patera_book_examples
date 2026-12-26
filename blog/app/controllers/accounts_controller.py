@@ -26,7 +26,6 @@ class Accounts(Controller["App"]):
     @consumes(MediaType.APPLICATION_JSON)
     @produces(MediaType.APPLICATION_JSON, HttpStatus.CREATED)
     @open_api_docs(
-        Descriptor(HttpStatus.FORBIDDEN, "Request sent from another site"),
         Descriptor(HttpStatus.CONFLICT, "Email already registered"),
         Descriptor(HttpStatus.UNPROCESSABLE_ENTITY, "Invalid registration"),
     )
@@ -42,7 +41,6 @@ class Accounts(Controller["App"]):
     @produces(MediaType.APPLICATION_JSON, HttpStatus.OK)
     @open_api_docs(
         Descriptor(HttpStatus.UNAUTHORIZED, "Invalid email or password"),
-        Descriptor(HttpStatus.FORBIDDEN, "Request sent from another site"),
         Descriptor(HttpStatus.UNPROCESSABLE_ENTITY, "Invalid login fields"),
     )
     @transactional

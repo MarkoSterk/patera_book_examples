@@ -615,7 +615,7 @@ wheels = [
 
 [[package]]
 name = "patera"
-version = "0.129.0"
+version = "0.130.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "aiofiles" },
@@ -627,9 +627,9 @@ dependencies = [
     { name = "python-multipart" },
     { name = "werkzeug" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/de/4f/931f44fe817d81113db94fa2cfafa54cb74b9fe593d10b6c524064a603ae/patera-0.129.0.tar.gz", hash = "sha256:a72e09154cb4d2edb5d41cbed8fc1719281b6c9728851ee57c4730b088ae29fb", size = 383901, upload-time = "2026-12-24T15:41:56.265Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/ef/3d/5bb3de3e80a229d2dcb389507d71bad32b1a65c1825910f3875f5e64f6d9/patera-0.130.1.tar.gz", hash = "sha256:6d2ef65f9edf85276b45790c70af6ff3e0a13741ec422a2e249fd44fb077f9fe", size = 385253, upload-time = "2026-12-26T14:43:33.906Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/c1/b2/0414c8b6a581604de614e2bed0880121f6a60e3da19f3f7f5951de3da4eb/patera-0.129.0-py3-none-any.whl", hash = "sha256:29d57b3c4c9bf91a9ba1ed048e41d4480db66d166763bfb83480213c57f3134c", size = 402893, upload-time = "2026-12-24T15:41:53.979Z" },
+    { url = "https://files.pythonhosted.org/packages/c7/64/d1f5ac23729258bc5124294c1f38c835473b17024cd36eabb17c812693ba/patera-0.130.1-py3-none-any.whl", hash = "sha256:53d2d50ccab579d0046c8b78163093d896602537e9ea9b8213da47d6ce9fe4b3", size = 404508, upload-time = "2026-12-26T14:43:32.425Z" },
 ]
 
 [package.optional-dependencies]
@@ -652,97 +652,97 @@ testing = [
 
 [[package]]
 name = "patera-admin"
-version = "0.19.0"
+version = "0.20.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "markupsafe" },
     { name = "patera" },
     { name = "patera-auth" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/50/83/2f47cb362c02761bc04445d35560fef0e21978f4a3b829556d2815c3ea12/patera_admin-0.19.0.tar.gz", hash = "sha256:7ed06fad6f2e925d824961b2696f7be785f34bef574edefb58742f78f2bb8b6c", size = 806834, upload-time = "2026-12-24T15:42:24.496Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/5e/8f/788d45d32419b2313b633de1a72eb41d876fd31b43668631ffa0cbd1bd40/patera_admin-0.20.1.tar.gz", hash = "sha256:60a2a65806a311f00529f3fbd5848d3d61f9c330da7cf1f3e3035ceebf6c269a", size = 811879, upload-time = "2026-12-26T14:44:01.69Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/b0/e3/96fdbc268c33372e0f276767677f560894e4866ad39ea77db825ef4dedd0/patera_admin-0.19.0-py3-none-any.whl", hash = "sha256:3a7b28d92936e7dac52eeb0f84b8a59f912a7c2acf017f8adc56d78aa0cac9d6", size = 834733, upload-time = "2026-12-24T15:42:22.899Z" },
+    { url = "https://files.pythonhosted.org/packages/bf/ff/97972998745911a3b6dbdaa6354a8703225faaff71275edc4682f1f55e1b/patera_admin-0.20.1-py3-none-any.whl", hash = "sha256:c9e2f7b17c97ba938f881736495cebb4e05fbfa0ae14e2d49fc2d477c0d9951c", size = 844915, upload-time = "2026-12-26T14:43:59.763Z" },
 ]
 
 [[package]]
 name = "patera-auth"
-version = "0.19.0"
+version = "0.20.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "bcrypt" },
     { name = "patera" },
     { name = "pyjwt" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/02/14/4ecf9a0c2f03f0226e3e1fb70417c5a58ffe6a296390c286d346d722a7e8/patera_auth-0.19.0.tar.gz", hash = "sha256:64ba1ed2f0504a422b3ef2b7a3d2f1290b8fa9f74166debf658130b99c498946", size = 7528, upload-time = "2026-12-24T15:42:01.503Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/67/7a/33286d499c2f8ce5ea09897bdf147719c63d178ac64bd0930d676f9af16f/patera_auth-0.20.1.tar.gz", hash = "sha256:c59a2746976c257415cdfaaee7b715b77fcc3c17b1381e44a1bbefedeaab9855", size = 7520, upload-time = "2026-12-26T14:43:38.967Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/32/81/edf15f3f8b50295797678fcfa23b1a63ffc74231201f50ac51afa34ca790/patera_auth-0.19.0-py3-none-any.whl", hash = "sha256:1d0f4c5bd5773f8b14886e1afebd8a1891eb07e7b38d50e7b0d8ac50d8ac52b3", size = 9022, upload-time = "2026-12-24T15:42:00.499Z" },
+    { url = "https://files.pythonhosted.org/packages/99/af/45e8973c4a1dbeda4b38827a4f916b1573bd1568036b5e71a3ba0e3163f8/patera_auth-0.20.1-py3-none-any.whl", hash = "sha256:217d28a81f5745e18da19e03a90f8bf662f364f5b006ae710cd0957172eca35c", size = 9019, upload-time = "2026-12-26T14:43:38.055Z" },
 ]
 
 [[package]]
 name = "patera-caching"
-version = "0.19.0"
+version = "0.20.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "cachetools" },
     { name = "patera" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/38/26/ed9ab9932b91e8e1f44ac42b937c0afc23d6d9ba6e749c2f793a8018bebe/patera_caching-0.19.0.tar.gz", hash = "sha256:3e26a86a2278df29d13e179a63187a0893daf7d773a3e39f8fcf0fb91360c6d8", size = 12600, upload-time = "2026-12-24T15:42:03.852Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/9a/43/322832846090fb4d69a5c0a5b87880f7076b6660f32e9727760580facdc6/patera_caching-0.20.1.tar.gz", hash = "sha256:2c96f855094372c69447f67e4acf4fafce03f4d1e4168400384529535c991fe3", size = 14326, upload-time = "2026-12-26T14:43:41.433Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/5f/69/94ff762225f1c27bd43a180be029d86c1b39ee3f30c02ba7c335265a7194/patera_caching-0.19.0-py3-none-any.whl", hash = "sha256:73d7efc953f52e995addbf7f5f85dcb2616d6c27ff4a9a22b5f4e4fc167b3349", size = 17548, upload-time = "2026-12-24T15:42:02.877Z" },
+    { url = "https://files.pythonhosted.org/packages/2a/0b/287bdc9e55b0454768711bb8e9baf8d4f99a65c027296da88e96083f66bb/patera_caching-0.20.1-py3-none-any.whl", hash = "sha256:1fbd20288f65630e98d945fe98972e35fe6a0b61cb00ddb67613de0feb9a7672", size = 19401, upload-time = "2026-12-26T14:43:40.26Z" },
 ]
 
 [[package]]
 name = "patera-database"
-version = "0.19.0"
+version = "0.20.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "aiosqlite" },
     { name = "patera" },
     { name = "sqlalchemy", extra = ["asyncio"] },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/56/55/4a2e1f0c085903b9966c0e6f08e427b0c0e31279ca61891314245c0ce569/patera_database-0.19.0.tar.gz", hash = "sha256:2a521706ce60f6376ce81ee37174765bc89912092df9b12ec67285f5df06103b", size = 18674, upload-time = "2026-12-24T15:42:06.108Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/6a/f3/838478bc2e5040cba2208d953a32ec949f926ce93da77dccb8a1e3d1f1c6/patera_database-0.20.1.tar.gz", hash = "sha256:033e291d262d49e9d7185273f3b31c67bd6fa0d2924e317ebad934bed7e284f4", size = 18837, upload-time = "2026-12-26T14:43:43.641Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/12/ed/e1f1e4427f42352e8d87beb8763b6c750be2d82faa2f74907c85a7526abb/patera_database-0.19.0-py3-none-any.whl", hash = "sha256:b68716acae30dc29849f9f2a18f4c9600486ccad9d258b0349b484666c61ceb1", size = 23461, upload-time = "2026-12-24T15:42:05.24Z" },
+    { url = "https://files.pythonhosted.org/packages/d7/b4/845e1614b6cbac864f8fd892dac1a043f4a8c786373990d710eeda56a1ba/patera_database-0.20.1-py3-none-any.whl", hash = "sha256:86f45c25882c118d0bfaa6679874f45024895a42f25a010ef2a4cb27309e70ab", size = 23650, upload-time = "2026-12-26T14:43:42.744Z" },
 ]
 
 [[package]]
 name = "patera-email"
-version = "0.19.0"
+version = "0.20.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "aiosmtplib" },
     { name = "patera" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/18/ee/4cba46bdabccd198cd5bded7bcc8169b09c7e8ec73189977ad8934a4c91b/patera_email-0.19.0.tar.gz", hash = "sha256:f8321e09876605264dfbd58218bc287d218fa523d211fd959a4bda8d692813ae", size = 5233, upload-time = "2026-12-24T15:42:11.066Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/97/ac/753b1e54224a966b5ae9ebbc61195791b9f68943918d0cd4c7004a50e5c9/patera_email-0.20.1.tar.gz", hash = "sha256:d9d99ebb6c7dd6e9e1051793d90a153bb014d09c7006f21db763a4cdcff48a70", size = 5235, upload-time = "2026-12-26T14:43:48.074Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/79/95/8e1fd6fff2afd1865e8ee2bfca2ed7fad3bc35871fead76dce106a30062b/patera_email-0.19.0-py3-none-any.whl", hash = "sha256:71223a3ff65e3650aa497e9d4f2c23ddb66cd6868da086d33a59b3ec87d9506d", size = 6393, upload-time = "2026-12-24T15:42:09.99Z" },
+    { url = "https://files.pythonhosted.org/packages/6c/86/5676f1985e281fdf1c192bf2af8a0185ae65af56441bd348665f67da181f/patera_email-0.20.1-py3-none-any.whl", hash = "sha256:26c30a30a1feb92068ea26258e0fac60b8eca49736d401056442ae028e561014", size = 6400, upload-time = "2026-12-26T14:43:47.266Z" },
 ]
 
 [[package]]
 name = "patera-migrate"
-version = "0.19.0"
+version = "0.20.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "patera" },
     { name = "patera-database" },
     { name = "pyway" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/4c/0b/5ba312df4d707fd38b30fc6d6f6ddb128de5c1d4bb0e5f0d219c1e54b6cc/patera_migrate-0.19.0.tar.gz", hash = "sha256:f2c8a9facc01164e9b69ee85a220fadb59bff6d360a7b4f980b2a36af098718f", size = 8587, upload-time = "2026-12-24T15:42:32.124Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/b0/82/bdb63e06a0baf7aeab050d79533cdf32c5b846f550f232afacb6816c3fbe/patera_migrate-0.20.1.tar.gz", hash = "sha256:2baf69deb8a6a5eab31b2d4248fe63f64361321bafb0b39843b66d7d91826585", size = 9191, upload-time = "2026-12-26T14:44:09.801Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/39/07/1eec43fe0d4e6badd59ba11e02032f0d4bc127206455b65c32dd8b126242/patera_migrate-0.19.0-py3-none-any.whl", hash = "sha256:19d9a97262fbdc648aa88fa1113fb713f6891ee3a3b8f4f1137e8f0c005b26ff", size = 9674, upload-time = "2026-12-24T15:42:31.331Z" },
+    { url = "https://files.pythonhosted.org/packages/a7/4b/f088dbc975758a5d431c0eb3a515507565cae3ceb31e90ae58dcd52f68a5/patera_migrate-0.20.1-py3-none-any.whl", hash = "sha256:47842c3fb287359e97ddf567dd034e2196a1f47c5c70ffc5b2b04e5721283777", size = 10283, upload-time = "2026-12-26T14:44:08.909Z" },
 ]
 
 [[package]]
 name = "patera-taskmanager"
-version = "0.19.0"
+version = "0.20.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "apscheduler" },
     { name = "patera" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/44/d5/f0cb2db7157ba5797c5bde4010b74ad77874c53e0bcb64cd4579c63fb068/patera_taskmanager-0.19.0.tar.gz", hash = "sha256:03736a19f775479cb0ba488010047c8f1be9a3a78155bb11a3c41bf8b52bf0f6", size = 6959, upload-time = "2026-12-24T15:42:18.527Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/03/f5/551021cce21c0ba47de3eaf3556d61d0b89c72cdffcccf654159da63a9b2/patera_taskmanager-0.20.1.tar.gz", hash = "sha256:d3f725b392d1b3837ef64c6f49e002d18984bc72bc8a2b541677e7b9e3302b08", size = 6956, upload-time = "2026-12-26T14:43:55.455Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/74/38/7cbe652f2a657868ab51a8e87279360c4aefcb2fa3ded8ebe88778dd905c/patera_taskmanager-0.19.0-py3-none-any.whl", hash = "sha256:e83a59cd3b3b25eaa6d7ee020fa2fa225d21b7b59736ffed909df7a37df63452", size = 8216, upload-time = "2026-12-24T15:42:17.294Z" },
+    { url = "https://files.pythonhosted.org/packages/01/d3/46a597ee65e68f0d5b2492f359718c8622ffe0eff05b22a729775710384e/patera_taskmanager-0.20.1-py3-none-any.whl", hash = "sha256:a72d7aeba0c55128d59b3df618b80720d749c7b7bd41aeb381c50073883f299d", size = 8217, upload-time = "2026-12-26T14:43:54.543Z" },
 ]
 
 [[package]]
@@ -1092,18 +1092,18 @@ requires-dist = [
     { name = "aiosqlite" },
     { name = "asgi-lifespan" },
     { name = "email-validator" },
-    { name = "patera", extras = ["prod"], specifier = ">=0.129" },
-    { name = "patera-admin", specifier = ">=0.19" },
-    { name = "patera-auth", specifier = ">=0.19" },
-    { name = "patera-caching", specifier = ">=0.19" },
-    { name = "patera-database", specifier = ">=0.19" },
-    { name = "patera-email", specifier = ">=0.19" },
-    { name = "patera-migrate", specifier = ">=0.19" },
-    { name = "patera-taskmanager", specifier = ">=0.19" },
+    { name = "patera", extras = ["prod"], specifier = ">=0.130.1" },
+    { name = "patera-admin", specifier = ">=0.20.1" },
+    { name = "patera-auth", specifier = ">=0.20.1" },
+    { name = "patera-caching", specifier = ">=0.20.1" },
+    { name = "patera-database", specifier = ">=0.20.1" },
+    { name = "patera-email", specifier = ">=0.20.1" },
+    { name = "patera-migrate", specifier = ">=0.20.1" },
+    { name = "patera-taskmanager", specifier = ">=0.20.1" },
 ]
 
 [package.metadata.requires-dev]
-dev = [{ name = "patera", extras = ["dev", "testing"], specifier = ">=0.129" }]
+dev = [{ name = "patera", extras = ["dev", "testing"], specifier = ">=0.130.1" }]
 
 [[package]]
 name = "sniffio"

@@ -15,7 +15,6 @@ class Config(BaseConfig):
 
     BASE_PATH: str = str(Path(__file__).resolve().parent)
     CORS_ENABLED: bool
-    PUBLIC_ORIGIN: str
     COOKIE_SECURE: bool
     SESSION_SECONDS: Annotated[int, Field(ge=60)]
     ENABLE_JOBS: bool

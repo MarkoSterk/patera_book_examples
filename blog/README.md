@@ -55,9 +55,14 @@ applies the migration files to those databases; the application itself uses the
 
 ## Requests from other sites
 
-`SameOriginMiddleware` rejects state-changing requests that another site sends through a
-visitor's browser. The blog's own endpoints also check a CSRF token. Set
-`PATERA_PUBLIC_ORIGIN` to the exact address people use, or every change is refused.
+Another site can make a visitor's browser send requests to the blog. Three things keep
+them from changing anything:
+
+- Admin refuses changes that come from a page of another origin.
+- Every change by a signed-in account needs the CSRF token of its session.
+- Login and registration have no session yet. They accept only JSON, which a browser sends
+  to another origin only after asking permission, and the blog gives none
+  (`PATERA_CORS_ENABLED=false`). If you enable CORS, list only origins you trust.
 
 ## Follow the book step by step
 

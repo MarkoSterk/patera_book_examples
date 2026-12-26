@@ -5,21 +5,21 @@ description = "Small Pages, the blog application built in the Patera tutorial bo
 readme = "README.md"
 requires-python = ">=3.13"
 dependencies = [
-    "patera[prod]>=0.129",
-    "patera-admin>=0.19",
-    "patera-auth>=0.19",
-    "patera-caching>=0.19",
-    "patera-database>=0.19",
-    "patera-email>=0.19",
-    "patera-migrate>=0.19",
-    "patera-taskmanager>=0.19",
+    "patera[prod]>=0.130.1",
+    "patera-admin>=0.20.1",
+    "patera-auth>=0.20.1",
+    "patera-caching>=0.20.1",
+    "patera-database>=0.20.1",
+    "patera-email>=0.20.1",
+    "patera-migrate>=0.20.1",
+    "patera-taskmanager>=0.20.1",
     "aiosqlite",
     "asgi-lifespan",
     "email-validator",
 ]
 
 [dependency-groups]
-dev = ["patera[dev,testing]>=0.129"]
+dev = ["patera[dev,testing]>=0.130.1"]
 
 # Keeps this project independent when it sits inside another uv workspace.
 [tool.uv.workspace]

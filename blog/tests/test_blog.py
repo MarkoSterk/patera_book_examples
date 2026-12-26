@@ -3,6 +3,7 @@ from pathlib import Path
 from typing import cast
 import asyncio
 import hashlib
+import json
 import re
 import sqlite3
 import pytest
@@ -19,7 +20,7 @@ from tests.schema_helpers import TestSchema
 from patera.testing import PateraTestClient
 
 PASSWORD = "a-good-tutorial-password"
-ORIGIN = {"Origin": "http://localhost:3000"}  # What a browser adds to the blog's own requests.
+ORIGIN = {"Origin": "http://localhost:3000"}  # What a browser adds to Admin's own requests.
 
 
 @pytest.fixture(autouse=True)
@@ -130,26 +131,37 @@ async def assert_admin_closed(client):
             assert response.headers["location"].endswith("/unauthorized"), (method, url)
 
 
-async def test_admin_rejects_changes_not_proven_same_origin(client):
+async def test_admin_accepts_changes_only_from_its_own_origin(client):
     await login(client)
     requests = list(admin_requests(client, CHANGING))
     assert len(requests) > 10
     for method, url in requests:
-        for headers in ({}, {"Origin": "https://other.test"}, {"Origin": "null"},
+        for headers in ({"Origin": "https://other.test"}, {"Origin": "null"},
                         {"Sec-Fetch-Site": "cross-site"}, {"Sec-Fetch-Site": "same-site"},
                         {**ORIGIN, "Sec-Fetch-Site": "same-site"}):
             response = await client.request(method, url, headers=headers)
             assert response.status_code == HttpStatus.FORBIDDEN, (method, url, headers)
-            assert "Request origin is not allowed" in response.text
+            assert "Cross-origin request denied" in response.text
+    for number, headers in enumerate((ORIGIN, {"Sec-Fetch-Site": "same-origin"})):
+        response = await client.post(
+            "/admin/en/databases/blog/model/Post/create", headers=headers,
+            files={name: (None, value) for name, value in draft(f"own-page-{number}").items()})
+        assert response.status_code == HttpStatus.SEE_OTHER, response.text
 
 
-async def test_cross_site_login_and_registration_are_rejected(client):
+async def test_other_sites_cannot_send_login_or_registration(client):
+    # A page may send these types to another origin without asking first.
     data = {"email": "admin@example.com", "password": PASSWORD}
-    for headers in ({"Origin": "https://other.test"}, {"Sec-Fetch-Site": "cross-site"}):
-        assert (await client.post("/api/accounts/login", json=data, headers=headers)).status_code == HttpStatus.FORBIDDEN
-        assert (await client.post("/api/accounts/register", json={**data, "username": "Eve"},
-                                  headers=headers)).status_code == HttpStatus.FORBIDDEN
-    assert (await client.post("/api/accounts/login", json=data, headers=ORIGIN)).status_code == HttpStatus.OK
+    for url, body in (("login", data), ("register", {**data, "username": "Eve"})):
+        for media_type in ("text/plain", "application/x-www-form-urlencoded", "multipart/form-data"):
+            response = await client.post(f"/api/accounts/{url}", content=json.dumps(body),
+                                         headers={"Content-Type": media_type})
+            assert response.status_code == HttpStatus.UNSUPPORTED_MEDIA_TYPE
+        # For JSON the browser asks, and the blog does not agree.
+        response = await client.options(f"/api/accounts/{url}", headers={
+            "Origin": "https://other.test", "Access-Control-Request-Method": "POST",
+            "Access-Control-Request-Headers": "content-type"})
+        assert "access-control-allow-origin" not in response.headers
 
 
 @pytest.mark.parametrize("choice", ["omitted", "null", "past", "now", "future", "offset"])
@@ -243,8 +255,6 @@ async def test_comments_are_public_but_require_login_to_create(client):
     assert comment["author"] == "Ada" and comment["body"] == text
     assert comment["created_at"].endswith("Z")
     assert (await client.post(url, json={"body": "No token"})).status_code == HttpStatus.FORBIDDEN
-    assert (await client.post(url, headers={**headers, "Origin": "https://other.test"},
-                              json={"body": "Wrong origin"})).status_code == HttpStatus.FORBIDDEN
     await client.post(url, headers=headers, json={"body": "Second comment"})
     page = await client.get("/posts/commented-post")
     assert page.status_code == HttpStatus.OK and 'id="comment-form"' in page.text
@@ -327,8 +337,6 @@ async def test_ownership_validation_and_csrf(client):
     headers = await login(client, "ada@example.com")
     assert (await client.put(f"/api/posts/{post_id}", headers=headers, json=draft())).status_code == HttpStatus.FORBIDDEN
     assert (await client.post("/api/posts/", json=draft("no-token"))).status_code == HttpStatus.FORBIDDEN
-    assert (await client.post("/api/posts/", headers={**headers, "Origin": "https://other.test"},
-                              json=draft("wrong-origin"))).status_code == HttpStatus.FORBIDDEN
     assert (await client.post("/api/posts/", headers=headers, json={"title": "bad"})).status_code == HttpStatus.UNPROCESSABLE_ENTITY
     assert (await client.post("/api/posts/", headers=headers, json=draft())).status_code == HttpStatus.CONFLICT
     assert (await client.post(f"/api/posts/{post_id}/publish", headers=headers, json={})).status_code == HttpStatus.FORBIDDEN
@@ -355,7 +363,6 @@ async def test_reader_owns_posts_and_can_delete(client, state):
     assert (await client.put(f"/api/posts/{other_id}", headers=headers, json=draft())).status_code == HttpStatus.FORBIDDEN
     assert (await client.delete(f"/api/posts/{other_id}", headers=headers)).status_code == HttpStatus.FORBIDDEN
     assert (await client.delete(f"/api/posts/{post_id}")).status_code == HttpStatus.FORBIDDEN
-    assert (await client.delete(f"/api/posts/{post_id}", headers={**headers, "Origin": "https://other.test"})).status_code == HttpStatus.FORBIDDEN
     assert (await client.get("/api/posts/mine")).json()["posts"][0]["title"] == changed["title"]
     if state == "published":
         await client.get("/api/posts/")
@@ -461,7 +468,6 @@ async def test_admin_crud_invalidation_and_guard(client):
     feed = await client.get("/api/posts/")
     assert feed.headers["x-cache"] == "MISS"
     assert feed.json()["posts"][0]["title"] == "Edited in Admin"
-    assert (await client.delete(route + f"/pk/id/{post_id}")).status_code == HttpStatus.FORBIDDEN
     assert (await client.delete(route + f"/pk/id/{post_id}", headers=ORIGIN)).status_code == HttpStatus.SEE_OTHER
     assert (await client.get("/api/posts/")).json()["posts"] == []
 
